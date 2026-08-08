@@ -24,6 +24,8 @@ test: build-test
 	@java -cp out tests.AdaptiveBackoffTest
 	@echo ""
 	@java -cp out tests.RecoveryFlowTest
+	@echo ""
+	@java -cp out tests.FrequencySketchTest
 
 # Run all 4 failure simulations
 simulate: build

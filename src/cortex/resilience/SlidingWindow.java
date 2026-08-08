@@ -49,6 +49,13 @@ public final class SlidingWindow {
 
         this.latencySamples = new long[MAX_LATENCY_SAMPLES];
         this.latencySampleIndex = 0;
+        this.errorSketch = new cortex.sketch.FrequencySketch(256);
+    }
+
+    private final cortex.sketch.FrequencySketch errorSketch;
+
+    public cortex.sketch.FrequencySketch getErrorSketch() {
+        return errorSketch;
     }
 
     /**
@@ -66,6 +73,7 @@ public final class SlidingWindow {
     public synchronized void recordFailure(long latencyMs) {
         advanceWindow();
         failureCounts[headIndex]++;
+        errorSketch.increment((int) currentSecond);
         recordLatency(latencyMs);
     }
 
